@@ -350,7 +350,7 @@ jobs:
           trap 'rc=$?; printf "Workflow dispatch failed (exit %s): %s\n" "$rc" "$BASH_COMMAND" >> "$errfile"' ERR
 
           inputs_json="$(jq -nc --arg v "$VERSION" \
-            '{target: "image", ha_version: $v, rev: "r1", push_image: true}')"
+            '{target: "image", ha_version: $v, rev: "r1", push_image: "true"}')"
           if ! printf '%s' "$inputs_json" | gh workflow run build.yml \
               --repo "${GITHUB_REPOSITORY}" --ref main --json; then
             echo "ERROR: failed to dispatch build.yml for HA $VERSION" >&2
